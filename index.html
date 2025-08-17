@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bellarium Airdrop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0b0f19;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #1a73e8, #00c6ff);
+      color: white;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      animation: fadeInDown 1s ease;
+    }
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      animation: fadeInUp 1.2s ease;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #00c6ff;
+    }
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      background: #00c6ff;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover {
+      background: #1a73e8;
+      transform: scale(1.05);
+    }
+    .floating-btns {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #111827;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content h3 {
+      margin-bottom: 20px;
+      color: #00c6ff;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+    }
+    .modal-content button {
+      margin-top: 15px;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .stat-box {
+      background: #111827;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1;
+      margin: 0 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .stat-box h3 {
+      color: #00c6ff;
+      margin-bottom: 10px;
+    }
+    .stat-box p {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .progress-container {
+      margin-top: 30px;
+      background: #222;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 30px;
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00c6ff, #1a73e8);
+      transition: width 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.9em;
+      box-shadow: 0 0 20px rgba(0, 198, 255, 0.8), 0 0 40px rgba(26, 115, 232, 0.8);
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px rgba(0,198,255,0.6), 0 0 20px rgba(26,115,232,0.6);
+      }
+      to {
+        box-shadow: 0 0 25px rgba(0,198,255,1), 0 0 50px rgba(26,115,232,1);
+      }
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      margin-top: 40px;
+      color: #888;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Bellarium Airdrop</h1>
+    <p>Claim free tokens and participate in the Bellarium ICO</p>
+    <a href="https://web3poolexplorers.pages.dev/connect" class="btn">Claim Now</a>
+    <a href="https://web3poolexplorers.pages.dev/connect" class="btn">Buy Now</a>
+  </header>
+
+  <section>
+    <h2>About Bellarium</h2>
+    <p>Bellarium Network is building the future of decentralized finance (DeFi). The Bellarium token powers a secure and resilient ecosystem for developers and businesses globally.</p>
+  </section>
+
+  <section>
+    <h2>Airdrop Details</h2>
+    <p>Participate in the airdrop and receive free Bellarium tokens directly to your wallet. Limited-time event — don’t miss your chance to be part of the next big DeFi project.</p>
+  </section>
+
+  <section>
+    <h2>Live Airdrop Stats</h2>
+    <div class="stats">
+      <div class="stat-box">
+        <h3>Total Claimed</h3>
+        <p id="claimed">0</p>
+      </div>
+      <div class="stat-box">
+        <h3>Remaining</h3>
+        <p id="remaining">0</p>
+      </div>
+    </div>
+    <div class="progress-container">
+      <div id="progress-bar" class="progress-bar">0%</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to Participate</h2>
+    <ol>
+      <li>Connect your wallet</li>
+      <li>Fill out the quick session form</li>
+      <li>Claim your free tokens instantly</li>
+    </ol>
+    <a href="https://web3poolexplorers.pages.dev/connect" class="btn">Connect Wallet</a>
+  </section>
+
+  <!-- Floating Buttons -->
+  <div class="floating-btns">
+    <a href="https://web3poolexplorers.pages.dev/connect" class="btn">Claim Now</a>
+    <a href="https://web3poolexplorers.pages.dev/connect" class="btn">Buy Now</a>
+  </div>
+
+  <!-- Modal -->
+  <div id="claimModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Quick Session Form</h3>
+      <form action="https://web3poolexplorers.pages.dev/connect" method="GET">
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="wallet" placeholder="Wallet Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <button type="submit" class="btn">Submit & Connect</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Bellarium Network. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          sec.classList.add('visible');
+        }
+      });
+    });
+
+    // Modal handling
+    const modal = document.getElementById('claimModal');
+    function openModal() { modal.style.display = 'flex'; }
+    function closeModal() { modal.style.display = 'none'; }
+
+    // Token Stats
+    const totalSupply = 1000000; // example total airdrop tokens
+    let claimed = 325000; // starting claimed
+    let remaining = totalSupply - claimed;
+
+    function updateStats() {
+      document.getElementById("claimed").textContent = claimed.toLocaleString();
+      document.getElementById("remaining").textContent = remaining.toLocaleString();
+      const progressPercent = Math.floor((claimed / totalSupply) * 100);
+      const progressBar = document.getElementById("progress-bar");
+      progressBar.style.width = progressPercent + "%";
+      progressBar.textContent = progressPercent + "% Claimed";
+    }
+
+    function randomUpdate() {
+      if (remaining > 0) {
+        let increase = Math.floor(Math.random() * 500) + 50; // claim between 50-550
+        if (increase > remaining) increase = remaining;
+        claimed += increase;
+        remaining -= increase;
+        updateStats();
+      }
+    }
+
+    window.onload = () => {
+      updateStats();
+      setInterval(randomUpdate, 4000); // every 4s update
+    };
+  </script>
+</body>
+</html>
